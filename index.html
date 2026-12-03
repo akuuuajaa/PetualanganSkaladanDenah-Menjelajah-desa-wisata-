@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6c3d24">
+<title>Petualangan Skala dan Denah — Menjelajah Desa Wisata</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="homeScreen" class="screen active" aria-label="Halaman awal">
+  <img class="home-scene" src="assets/home-screen.webp" alt="Halaman awal Petualangan Skala dan Denah dengan tiga anak berpakaian adat dan rumah adat">
+  <button class="home-start-hit" id="homeStart" aria-label="Mulai bermain"></button>
+</section>
+
+<section id="setupScreen" class="screen" aria-label="Pilih pemain">
+  <img class="setup-bg" src="assets/home-scene.webp" alt="">
+  <div class="setup-panel">
+    <h2>🌺 Pilih Pemain atau Kelompok</h2>
+    <p>Pilih jumlah pemain, avatar, lalu masukkan nama kelompokmu.</p>
+    <div class="count-options">
+      <button class="count-btn selected" data-count="2">2 Pemain</button>
+      <button class="count-btn" data-count="3">3 Pemain</button>
+      <button class="count-btn" data-count="4">4 Pemain</button>
+    </div>
+    <div class="avatar-grid" id="avatarGrid"></div>
+    <p class="avatar-count-hint" id="avatarCountHint" aria-live="polite">Avatar dipilih: 0/2</p>
+    <div class="name-grid" id="nameGrid"></div>
+    <div class="setup-actions">
+      <button class="action-btn" id="backHome">← Kembali</button>
+      <button class="action-btn primary" id="beginGame">AYO MULAI BERMAIN →</button>
+    </div>
+  </div>
+</section>
+
+<section id="gameScreen" class="screen" aria-label="Permainan ular tangga">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">🌴</span><div><strong>Petualangan Skala dan Denah</strong><small>Menjelajah Desa Wisata Nusantara · Kelas V</small></div></div>
+    <div class="top-actions">
+      <button class="round-btn" id="musicBtn" title="Musik on/off" aria-label="Musik on/off">🎵</button>
+      <button class="round-btn" id="soundBtn" title="Efek suara on/off" aria-label="Efek suara on/off">🔊</button>
+      <button class="round-btn" id="rulesBtn" title="Petunjuk permainan" aria-label="Petunjuk permainan">❔</button>
+      <button class="round-btn" id="restartBtn" title="Mulai ulang" aria-label="Mulai ulang">↻</button>
+      <button class="round-btn" id="homeBtn" title="Kembali ke halaman awal" aria-label="Kembali ke halaman awal">⌂</button>
+    </div>
+  </header>
+  <main class="game-layout">
+    <aside class="side-panel left-panel">
+      <h3 class="panel-title">🎲 Giliran Bermain</h3>
+      <div class="turn-card" id="turnCard"></div>
+      <div class="dice-zone"><div class="dice-face" id="diceFace">⚄</div><span class="dice-label">ANGKA DADU</span></div>
+      <button class="roll-btn" id="rollBtn">🎲 LEMPAR DADU</button>
+      <div class="position-box"><strong>Posisi Kelompok</strong><div id="positions"></div></div>
+      <button class="mini-btn" id="changePlayersBtn">Ganti Pemain</button>
+      <button class="mini-btn" id="restartSmall">↻ Mulai Ulang</button>
+    </aside>
+    <section class="center-stage">
+      <div class="board-wrap" id="boardWrap">
+        <img class="board-img" src="assets/board.webp" alt="Papan permainan Petualangan Desa Wisata Nusantara">
+        
+        <div class="pawn-layer" id="pawnLayer"></div>
+      </div>
+      <div class="legend" aria-label="Jenis petak khusus"><span>🎯 Misi</span><span>📏 Skala</span><span>🗺️ Denah</span><span>❔ Kuis</span></div>
+    </section>
+    <aside class="side-panel right-panel">
+      <h3 class="panel-title">🧩 Keterangan Kotak</h3>
+      <div class="card-key"><span class="key-icon misi">🎯</span><span><b>Kartu Misi</b><small>Tugas dan tantangan kelompok</small></span></div>
+      <div class="card-key"><span class="key-icon denah">🗺️</span><span><b>Kartu Denah</b><small>Membaca arah dan lokasi</small></span></div>
+      <div class="card-key"><span class="key-icon skala">📏</span><span><b>Kartu Skala</b><small>Menghitung jarak sebenarnya</small></span></div>
+      <div class="card-key"><span class="key-icon kuis">❔</span><span><b>Kartu Kuis</b><small>Menguji pemahaman</small></span></div>
+    </aside>
+  </main>
+  <footer class="game-footer">✨ Belajar sambil bermain · Kenali budaya dan keindahan Nusantara ✨</footer>
+</section>
+
+<div class="art-overlay card-overlay" id="cardOverlay" role="dialog" aria-modal="true" aria-label="Kartu permainan">
+  <div class="art-frame"><img id="cardArt" src="" alt="Kartu tantangan"><div id="quizHits"></div><div class="card-answer hidden" id="cardAnswer"><input id="cardAnswerInput" type="text" maxlength="180" placeholder="Ketik jawaban kelompok di sini..." aria-label="Jawaban kelompok"><button id="cardAnswerSubmit" type="button">Kirim Jawaban</button></div><button class="art-hit art-back" id="cardBack" aria-label="Selesaikan jawaban sebelum kembali ke papan"></button><div class="art-feedback" id="cardFeedback" aria-live="polite"></div></div>
+</div>
+<div class="art-overlay guide-overlay" id="guideOverlay" role="dialog" aria-modal="true" aria-label="Petunjuk permainan">
+  <div class="art-frame"><img src="assets/petunjuk_permainan.jpeg" alt="Petunjuk permainan"><button class="art-hit guide-continue" id="guideContinue" aria-label="Lanjut pilih avatar"></button><button class="guide-home" id="guideHome">← Halaman awal</button></div>
+</div>
+<div class="art-overlay" id="finishOverlay" role="dialog" aria-modal="true" aria-label="Permainan selesai">
+  <div class="art-frame"><img src="assets/layar_finish.jpeg" alt="Selamat, permainan selesai"><button class="finish-action finish-again" id="playAgain">↻ MAIN LAGI</button><button class="finish-action finish-home" id="finishHome">⌂ HALAMAN AWAL</button></div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="script.js" defer></script>
+</body>
+</html>
